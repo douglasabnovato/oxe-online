@@ -4,7 +4,7 @@
 
 **Resumo:** 9 de 10 aplicáveis atendidos
 
-**Finalizado:** não, desde 21/12/2026: o critério 9 voltou a Parcial, com 3 alertas abertos do Dependabot sem decisão (3 de desenvolvimento). A decisão (atualizar as dependências ou registrar numa ADR) é do responsável. Antes: sim. Todos os critérios aplicáveis atendem. Site no ar desde 16/11/2026: https://douglasabnovato.github.io/oxe-online/. Em 18/11/2026, `curl` no site devolveu 200, com o aviso de estudo no ar.
+**Finalizado:** não, desde 21/12/2026: a correção dos 3 alertas do Dependabot (`cross-spawn` 7.1.2 e `minimatch` 11.0.10) está pronta desde 25/12/2026 e falta chegar à `main`. Antes: sim. Todos os critérios aplicáveis atendem. Site no ar desde 16/11/2026: https://douglasabnovato.github.io/oxe-online/. Em 18/11/2026, `curl` no site devolveu 200, com o aviso de estudo no ar.
 
 ## 1. Critérios: 9 de 10 aplicáveis atendidos
 
