@@ -5,7 +5,7 @@
 </h4>
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-5.jpg" >
+  <img alt="Oxe Online com o aviso de projeto de estudo, a busca, os filtros Aceita remoto e Só salvas e a lista de vagas por empresa" src="./.github/tela-2026-12-25.png" width="700">
 </p>  
 
 ## Estado e próximos passos (ciclo de 18/11/2026)
@@ -134,9 +134,6 @@ Detalhes em [docs/ANALISE.md](docs/ANALISE.md), [docs/ARQUITETURA.md](docs/ARQUI
 ### Telas 
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-5.jpg" width="400px">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-4.jpg" width="400px">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-3.jpg" width="400px">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-2.jpg" width="400px">
-  <img alt="oxe-online" title="#oxe-online" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Oxe Online no computador, com a busca e os filtros" src="./.github/tela-2026-12-25.png" width="500">
+  <img alt="Oxe Online no celular, com a busca e os filtros em uma coluna" src="./.github/tela-celular-2026-12-25.png" width="220">
 </p>  
