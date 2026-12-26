@@ -4,7 +4,7 @@ Seções que estavam no README até 25/12/2026, como foram escritas. O estado de
 
 ## Estado e próximos passos (ciclo de 18/11/2026)
 
-Projeto de estudo (N1). Critérios: 9 de 10 aplicáveis atendidos em 26/12/2026. Finalizado: não. O critério 9 está Parcial desde 21/12/2026: os 3 alertas abertos foram corrigidos na `main`, e falta a decisão do responsável sobre o `parse5` (nº 5), só dos testes. A `main` está protegida desde 10/11/2026 e só recebe mudanças por PR.
+Projeto de estudo (N1). Critérios: 10 de 10 aplicáveis atendidos com esta versão. Finalizado: sim. O critério 9 ficou Parcial de 21/12/2026 até ela, que sobe o `jsdom` para o 31 e tira o `parse5` com falha dos testes. A `main` está protegida desde 10/11/2026 e só recebe mudanças por PR.
 
 **No ar:** https://douglasabnovato.github.io/oxe-online/ (`curl` devolveu 200 em 18/11/2026, com o aviso de projeto de estudo no ar).
 
