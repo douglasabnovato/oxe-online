@@ -5,9 +5,11 @@ Lista de vagas agrupadas por empresa, com busca, filtros e vagas salvas no naveg
 **Veja no ar:** [douglasabnovato.github.io/oxe-online](https://douglasabnovato.github.io/oxe-online/)
 
 <p align="center">
-  <img alt="Oxe Online no computador, com o aviso de projeto de estudo, a busca, os filtros e as vagas por empresa" src="./.github/tela-2026-12-25.png" width="560">
-  <img alt="Oxe Online no celular, com a busca e os filtros em uma coluna" src="./.github/tela-celular-2026-12-25.png" width="200">
+  <img alt="Oxe Online no computador, com o aviso de projeto de estudo, a busca, os filtros e as vagas por empresa" src="./.github/tela-computador-2026-12-26.jpg" width="560">
+  <img alt="Oxe Online no celular, com a busca e os filtros em uma coluna" src="./.github/tela-celular-2026-12-26.jpg" width="200">
 </p>
+
+*Telas do site no ar em 26/12/2026, a 1366 e a 375 px.*
 
 > **Projeto de estudo.** As empresas são reais, mas as vagas são de exemplo. "Candidatar-se" abre a página de carreiras da empresa, e nada é enviado por aqui.
 
