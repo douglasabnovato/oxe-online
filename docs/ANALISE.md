@@ -1,5 +1,7 @@
 # Análise — Oxe Online
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Página de vagas de emprego agrupadas por empresa, feita a partir de um layout do Figma (React + TypeScript + Material UI).

@@ -1,0 +1,97 @@
+# Histórico
+
+Seções que estavam no README até 25/12/2026, como foram escritas. O estado de hoje está em [MVP.md](MVP.md).
+
+## Estado e próximos passos (ciclo de 18/11/2026)
+
+Projeto de estudo (N1). Critérios: 9 de 10 aplicáveis atendidos em 21/12/2026. Finalizado: não. Em 21/12/2026, o critério 9 voltou a Parcial: 3 alertas abertos do Dependabot sem decisão (3 de desenvolvimento). A `main` está protegida desde 10/11/2026 e só recebe mudanças por PR.
+
+**No ar:** https://douglasabnovato.github.io/oxe-online/ (`curl` devolveu 200 em 18/11/2026, com o aviso de projeto de estudo no ar).
+
+**O que foi feito**
+
+- 18/11/2026: ESLint no CI (#14) e MUI 9 (#37), na sprint; entram no ar quando o responsável mesclar a sprint na `main`
+- 16/11/2026: site publicado no GitHub Pages pelo responsável (#18); aviso de projeto de estudo no topo da página (#19)
+- Ciclo de 15/11/2026 (#22, que entra no #18): filtro "Aceita remoto" com `?remoto=1` na URL (#13); teste Playwright do fluxo principal com axe em 1280 px e no celular (o app não tem tema escuro próprio); página sem `localStorage` segue funcionando; `npm audit fix` (vite 8.3.8, vitest 5.1.0); Dependabot semanal; arquivos antigos do CRA apagados
+- `main` protegida pelo ruleset `principal-protegida` (critério 10) e workflow único com publicação no Pages só em push na `main` (#17, 10/11/2026)
+- Foco visível em duas cores em todas as tabulações, "Só salvas" e filtros na URL (#15)
+- Versão 1.0: busca e empresa filtram as vagas, salvar vaga, layout responsivo (#6, #7)
+
+**O que queremos fazer**
+
+- [#14](https://github.com/douglasabnovato/oxe-online/issues/14) ESLint no CI: feito na sprint, entra na `main` com o PR da sprint
+- [#37](https://github.com/douglasabnovato/oxe-online/issues/37) Triagem dos PRs do Dependabot de versão maior: MUI 9 feito na sprint; os demais esperam o responsável
+- [#21](https://github.com/douglasabnovato/oxe-online/issues/21) Atualizar React para 19 (o MUI 9 já está na sprint)
+
+**Onde está a documentação**
+
+- Estado e critérios: [docs/MVP.md](MVP.md)
+- Plano do ciclo, pesquisa e engenharia: [docs/PLANO-DE-ACAO.md](PLANO-DE-ACAO.md#ciclo-de-15112026)
+- Publicação: [docs/DEPLOY.md](DEPLOY.md)
+
+### Layout 
+
+Projeto de site conforme o [figma](https://www.figma.com/files/team/1171829626239227287/Jamboo?fuid=850142401757702475).
+
+### Settings 
+
+- [conteúdo de inspiração](https://www.youtube.com/watch?v=wLH1Vv86I44&list=PL29TaWXah3iaqOejItvW--TaFr9NcruyQ)
+- ambiente com react + typescript + material-ui
+- [React documentation](https://reactjs.org/)
+- `npx create-react-app my-app --template typescript`
+- `cd my-app`
+- `npm start`: Open [http://localhost:3000](http://localhost:3000) to view it in the browser
+- `npm install @mui/material @emotion/react @emotion/styled`
+- `npm install @mui/material @mui/styled-engine-sc styled-components`
+- `npm install @fontsource/roboto`
+- `npm install @mui/icons-material`
+
+### Branches
+
+- main, john-backus, brian-kernighan e ken-thompson.
+
+### Docs 
+
+- [customization color](https://mui.com/material-ui/customization/color/)
+- [customization theming](https://mui.com/pt/material-ui/customization/theming/)
+- [customization button](https://mui.com/pt/material-ui/react-button/)
+- [customization adding new colors](https://mui.com/pt/material-ui/customization/palette/#adding-new-colors)
+- [customization textfield change label color](https://www.youtube.com/watch?v=Q3z-Qa8uqVU)
+- [Design Daily UI](https://uidesigndaily.com/posts/figma-product-info-ui-design-card-day-1575)
+
+### Tarefas 
+
+- [x] inserir elementos
+- [x] entendendo customização de componentes material ui com emotion
+- [x] inserido os elementos do layout em tela
+- [x] inserir ícone de busca no input
+- [x] inserir ícone de seleção no input
+- [x] personalizar cores da barra de tarefas para laranja
+- [x] personalizar cores dos botões para cinza e hover azul
+- [x] personalizar textField com bordas laranjas
+- [x] personalizar ícones do textField de laranjas
+- [x] personalizar imagem do banner com as dimensões corretas
+- [x] personalizar ícones da barra de tarefas 
+- [x] personalizar logo da empresa como image dos itens listados
+- [x] personalizar ícones dos itens listados 
+- [x] componentizar
+- [x] organizar tarefas no pull request
+- [x] posicionar textfield na altura correta  
+
+### Revisões 
+
+- [x] ajustar tamanhos e dimensões dos ícones: investor, icon
+- [x] ajustar cor do background do componente Chip
+- [x] responsive (v1.0) 
+
+### Componentes 
+
+- [ ] botão design daily usando styled
+
+### Versão 1.0 (revisão de qualidade)
+
+- [x] Busca por texto e seleção de empresa agora filtram as vagas (antes eram só visuais)
+- [x] Lista gerada a partir de `src/data/jobs.ts` (antes 3 blocos copiados à mão)
+- [x] Salvar vaga (fica guardada no navegador) e "Candidatar-se" abre o site da empresa
+- [x] Layout responsivo, textos das ações em português, WCAG AA (axe-core sem violações)
+- [x] Vite 8 + MUI 7 + TypeScript 5; testes com Vitest e Playwright

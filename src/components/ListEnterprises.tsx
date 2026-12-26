@@ -13,6 +13,9 @@ import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { IconGroupSVG } from "./static/icons/IconGroupSVG";
 import type { Company } from "../data/jobs";
 
+/* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada */
+const botao = { minHeight: 44, flex: { xs: "1 1 120px", sm: "0 0 auto" } };
+
 type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string) => void; onlySaved: boolean; onClear: () => void };
 
 export default function ListEnterprises({ companies, saved, onToggle: toggle, onlySaved, onClear }: Props) {
@@ -47,18 +50,20 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
               const isSaved = saved.has(j.id);
               return (
                 <Box component="li" key={j.id}
-                  sx={{ border: 1, borderColor: "#DCE0DD", p: 2, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5 }}>
-                  <Typography sx={{ flex: "1 1 280px" }}>{j.title}</Typography>
-                  <Typography component="span" sx={{ color: "#4b5563" }}>{j.remote ? "Aceita remoto" : j.city} · {j.posted}</Typography>
-                  <Button variant="contained" aria-pressed={isSaved} onClick={() => toggle(j.id)}
+                  sx={{ border: 1, borderColor: "#DCE0DD", "& + &": { borderTopWidth: 0 }, p: 2, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5 }}>
+                  <Box sx={{ flex: "1 1 280px" }}>
+                    <Typography component="h3" sx={{ fontWeight: 600, fontSize: "1.0625rem" }}>{j.title}</Typography>
+                    <Typography sx={{ color: "#374151" }}>{j.city}{j.remote && " · Aceita remoto"}</Typography>
+                    {j.salary && <Typography sx={{ color: "#374151" }}>{j.salary}{j.equity && ` · participação de ${j.equity}`}</Typography>}
+                    <Typography variant="body2" sx={{ color: "#4b5563" }}>Publicada {j.posted}</Typography>
+                  </Box>
+                  <Button variant="outlined" color="secondary" aria-pressed={isSaved} onClick={() => toggle(j.id)}
                     startIcon={isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}
-                    aria-label={`${isSaved ? "Remover dos salvos" : "Salvar"}: ${j.title}`}
-                    sx={{ backgroundColor: "#C0C0C0", color: "#050C26", "&:hover": { backgroundColor: "#1d4ed8", color: "#fff" } }}>
+                    aria-label={`${isSaved ? "Remover dos salvos" : "Salvar"}: ${j.title}`} sx={botao}>
                     {isSaved ? "Salva" : "Salvar"}
                   </Button>
                   <Button variant="contained" href={c.careersUrl} target="_blank" rel="noopener noreferrer"
-                    aria-label={`Candidatar-se a ${j.title} no site da ${c.name} (abre em nova aba)`}
-                    sx={{ backgroundColor: "#C0C0C0", color: "#050C26", "&:hover": { backgroundColor: "#1d4ed8", color: "#fff" } }}>
+                    aria-label={`Candidatar-se a ${j.title} no site da ${c.name} (abre em nova aba)`} sx={botao}>
                     Candidatar-se
                   </Button>
                 </Box>

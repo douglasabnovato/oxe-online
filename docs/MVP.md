@@ -2,11 +2,11 @@
 
 > Revisto em 16/11/2026. Nível: **Estudo (N1)**. Critérios 5 e 7 não se aplicam em N1 e saem da conta. Testado no Windows (Node 24) e no CI (Ubuntu, Node 22). Não houve teste com pessoas nem em aparelho real.
 
-**Resumo:** 10 de 10 aplicáveis atendidos
+**Resumo:** 9 de 10 aplicáveis atendidos
 
-**Finalizado:** sim. Todos os critérios aplicáveis atendem. Site no ar desde 16/11/2026: https://douglasabnovato.github.io/oxe-online/. Em 18/11/2026, `curl` no site devolveu 200, com o aviso de estudo no ar.
+**Finalizado:** não, desde 21/12/2026: a correção dos 3 alertas do Dependabot (`cross-spawn` 7.1.2 e `minimatch` 11.0.10) está pronta desde 25/12/2026 e falta chegar à `main`. Antes: sim. Todos os critérios aplicáveis atendem. Site no ar desde 16/11/2026: https://douglasabnovato.github.io/oxe-online/. Em 18/11/2026, `curl` no site devolveu 200, com o aviso de estudo no ar.
 
-## 1. Critérios: 10 de 10 aplicáveis atendidos
+## 1. Critérios: 9 de 10 aplicáveis atendidos
 
 | # | Critério | Como verificar | Situação | Evidência (comando, data e resultado) |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 6 | Falhas tratadas | Erro, vazio e carregamento têm resposta | Atende | `npm test`, 15/11/2026: 11 passaram, com "Nenhuma vaga encontrada.", "Nenhuma vaga salva ainda." e "Limpar filtros"; filtro inválido na URL cai em "todas". `npx playwright test`, 15/11/2026: sem `localStorage` (modo privado bloqueado) a página abre e salvar segue na sessão. Não há rede nem carregamento: os dados são locais. |
 | 7 | Desempenho aceitável | LCP de até 2,5 s no celular | Não se aplica (N1) | N1. O site está no ar, mas não houve medição de LCP. |
 | 8 | Acessibilidade básica | axe e teclado | Atende | `npx playwright test`, 16/11/2026: axe sem violações também com o aviso de estudo, a 375 px e a 1280 px ([run verde do PR #35](https://github.com/douglasabnovato/oxe-online/actions/runs/43884744359)). `npx playwright test`, 15/11/2026: axe WCAG 2.2 AA sem violações em 1280 px e em 375 px (o app não tem tema escuro próprio: só a tela clara existe), com e sem filtro e com "Só salvas"; contorno de 2 px ou mais em todas as tabulações. |
-| 9 | Segurança e conformidade | Riscos decididos | Atende | `npm audit --omit=dev`, 16/11/2026: 0 vulnerabilidades. `gh api "repos/douglasabnovato/oxe-online/dependabot/alerts?state=all"`, 16/11/2026 11:17: alertas ligados pelo responsável, lista vazia (0 abertos, 0 no total). Sem segredo no código; a URL guarda só os filtros. |
+| 9 | Segurança e conformidade | Riscos decididos | Parcial | Desde 21/12/2026: 3 alertas abertos do Dependabot sem decisão (3 de desenvolvimento): `cross-spawn` (nº 1, 4); `minimatch` (nº 2). `gh api "repos/douglasabnovato/oxe-online/dependabot/alerts?state=open&per_page=100"`, 21/12/2026: 3 abertos, 3 sem decisão. Antes, "Atende": `npm audit --omit=dev`, 16/11/2026: 0 vulnerabilidades. `gh api "repos/douglasabnovato/oxe-online/dependabot/alerts?state=all"`, 16/11/2026 11:17: alertas ligados pelo responsável, lista vazia (0 abertos, 0 no total). Sem segredo no código; a URL guarda só os filtros. |
 | 10 | Entrega confiável | CI verde antes de entrar na principal | Atende | `gh api repos/douglasabnovato/oxe-online/rules/branches/main`, 15/11/2026: `deletion`, `non_fast_forward`, `pull_request` e `required_status_checks` (ruleset `principal-protegida`). Workflow `CI` roda nos PRs para `main` e `developer/**`. |
 | 11 | Testes dos fluxos críticos | Testes automatizados no CI | Atende | Job `raiz` do `.github/workflows/ci.yml` roda `npm test` (12 em 16/11/2026) e `npx playwright test` (10 em 16/11/2026), sem testes pulados. [run verde do PR #35](https://github.com/douglasabnovato/oxe-online/actions/runs/43884744359), 16/11/2026. |
 | 12 | Documentação honesta | Qualquer pessoa roda o projeto | Atende | Comandos do README conferidos com o `package.json` em 15/11/2026 (`dev`, `test`, `build`, `preview`). Link publicado: `curl -s -o /dev/null -w "%{http_code}" https://douglasabnovato.github.io/oxe-online/` devolveu 200 em 16/11/2026 às 11:17, depois do [CI verde da main 70f7957](https://github.com/douglasabnovato/oxe-online/actions/runs/43882553749). |
@@ -47,6 +47,7 @@ Manutenção, sem funcionalidade nova. ESLint com `react-hooks` e `jsx-a11y` no 
 
 ## Histórico
 
+- 21/12/2026: 3 alertas abertos do Dependabot sem decisão (3 de desenvolvimento). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não.
 - 03/11/2026: 9 de 10 (critério 10 "Parcial" até a proteção da `main`).
 - 10/11/2026: 10 de 10, com o ruleset `principal-protegida` (#10).
 - 15/11/2026: 9 de 10, com o critério 9 Parcial até os alertas do Dependabot serem ligados (passou a Atende em 16/11/2026, com os alertas ligados).

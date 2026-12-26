@@ -1,5 +1,6 @@
 /* Barra do topo na cor da marca */
 .app-bar { background-color: #F4552B; }
-.app-bar .logo-link { display: inline-flex; padding: 8px; border-radius: 4px; }
+.app-bar .logo-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 8px; border-radius: 4px; }
+.app-bar .logo-link svg { display: block; width: auto; height: 40px; }
 .app-bar .logo-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* Fim de AppBar.css */
