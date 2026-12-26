@@ -12,7 +12,7 @@ export default function AppBarComp() {
     <AppBar position="static" component="header">
       <Toolbar className="app-bar">
         <a href={INICIO} className="logo-link" aria-label="Oxe Online — início">
-          <IconLogo sx={{ height: 33, width: 205 }} aria-hidden="true" />
+          <IconLogo />
         </a>
       </Toolbar>
     </AppBar>

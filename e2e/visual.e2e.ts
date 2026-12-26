@@ -1,0 +1,52 @@
+/* Visual do topo, da busca e das vagas (#47), medido no navegador a 1280 e a 375 px */
+import { test, expect, type Locator } from "@playwright/test";
+
+const caixa = async (l: Locator) => (await l.boundingBox())!;
+
+for (const largura of [1280, 375]) {
+  test.describe(`${largura} px`, () => {
+    test.use({ viewport: { width: largura, height: 800 } });
+
+    test("rótulo da busca fica acima do campo: vazio, em foco e preenchido", async ({ page }) => {
+      await page.goto("./");
+      const campo = page.getByLabel("Procure por uma vaga de emprego");
+      const rotulo = page.getByText("Procure por uma vaga de emprego").first();
+      const moldura = page.locator(".MuiInputBase-root").first();
+      const acima = async () => {
+        const [r, m] = [await caixa(rotulo), await caixa(moldura)];
+        /* O contorno de foco ocupa 5 px para fora da moldura (2 de afastamento e 3 de traço) */
+        expect(r.y + r.height, "o rótulo encosta no contorno de foco").toBeLessThanOrEqual(m.y - 5);
+      };
+      await acima();
+      await campo.focus();
+      await acima();
+      await campo.fill("android");
+      await acima();
+    });
+
+    test("sem faixa vazia entre o aviso e a foto, e logo centralizado na barra", async ({ page }) => {
+      await page.goto("./");
+      const aviso = await caixa(page.getByTestId("aviso-estudo"));
+      const foto = await caixa(page.locator("main > div").first());
+      expect(Math.abs(foto.y - (aviso.y + aviso.height))).toBeLessThanOrEqual(1);
+      const barra = await caixa(page.locator("header"));
+      const logo = await caixa(page.locator("header svg"));
+      expect(Math.abs(logo.y + logo.height / 2 - (barra.y + barra.height / 2))).toBeLessThanOrEqual(1);
+    });
+
+    test("cargo, cidade e salário em linhas próprias, só uma ação cheia e sem rolagem lateral", async ({ page }) => {
+      await page.goto("./");
+      const vaga = page.getByRole("listitem").filter({ hasText: "Senior Android Engineer" });
+      const linhas = [vaga.getByRole("heading"), vaga.getByText(/^San Francisco$/), vaga.getByText(/^US\$ 130 mil/)];
+      const topos = await Promise.all(linhas.map(async (l) => (await caixa(l)).y));
+      expect(topos[0]).toBeLessThan(topos[1]);
+      expect(topos[1]).toBeLessThan(topos[2]);
+      const fundo = (l: Locator) => l.evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(await fundo(vaga.getByRole("link"))).toBe("rgb(194, 65, 12)");
+      expect(await fundo(vaga.getByRole("button"))).toBe("rgba(0, 0, 0, 0)");
+      const { scrollWidth, innerWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+      expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+    });
+  });
+}
+/* Fim de visual.e2e.ts */
