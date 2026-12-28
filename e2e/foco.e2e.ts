@@ -66,4 +66,47 @@ test("link com remoto abre só as vagas remotas, e o axe segue sem violações",
   const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
 });
+
+test("limpar filtros pelo teclado leva o foco para a busca (#51)", async ({ page }) => {
+  await page.goto("./?q=cobol");
+  await page.getByRole("button", { name: "Limpar filtros" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("8 vagas encontradas.");
+  await expect(page.getByLabel("Procure por uma vaga de emprego")).toBeFocused();
+});
+
+test("remover salvas pelo teclado leva o foco para a vaga seguinte e, na última, para Só salvas (#51)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("oxe-online.saved", JSON.stringify(["n1", "n2", "t1"])));
+  await page.goto("./?salvas=1");
+  const status = page.getByRole("status");
+  const botoes = page.getByRole("button", { name: /^Remover dos salvos:/ });
+  await expect(status).toHaveText("3 vagas encontradas.");
+  await botoes.first().focus();
+
+  /* A seguinte pode estar na mesma empresa ou na próxima */
+  for (const sobra of ["2 vagas encontradas.", "1 vaga encontrada."]) {
+    await page.keyboard.press("Enter");
+    await expect(status).toHaveText(sobra);
+    await expect(botoes.first()).toBeFocused();
+  }
+  await page.keyboard.press("Enter");
+  await expect(status).toHaveText("Nenhuma vaga salva ainda.");
+  const caixa = page.getByLabel("Só salvas (0)");
+  await expect(caixa).toBeFocused();
+
+  /* Dali o teclado continua: desmarcar traz a lista de volta */
+  await page.keyboard.press("Space");
+  await expect(status).toHaveText("8 vagas encontradas.");
+  await expect(caixa).toBeFocused();
+});
+
+test.describe("no toque", () => {
+  test.use({ hasTouch: true });
+  test("limpar filtros não abre o teclado do celular (#51)", async ({ page }) => {
+    await page.goto("./?q=cobol");
+    await page.getByRole("button", { name: "Limpar filtros" }).tap();
+    await expect(page.getByRole("status")).toHaveText("8 vagas encontradas.");
+    await expect(page.getByLabel("Procure por uma vaga de emprego")).not.toBeFocused();
+  });
+});
 /* Fim de foco.e2e.ts */
