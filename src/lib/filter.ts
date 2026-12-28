@@ -9,12 +9,14 @@ const searchable = (j: Job, company: string) => norm([j.title, company, j.city, 
 
 /* Empresas que têm vagas compatíveis, com a lista de vagas já filtrada */
 export function filterCompanies(list: Company[], query: string, companyId: string, onlySaved?: Set<string>, onlyRemote = false): Company[] {
-  const q = norm(query);
+  /* Cada palavra é procurada separadamente: a vaga precisa ter todas, em qualquer ordem (#49) */
+  const palavras = norm(query).split(/\s+/).filter(Boolean);
+  const temTodas = (texto: string) => palavras.every((p) => texto.includes(p));
   return list
     .filter((c) => !companyId || c.id === companyId)
     .map((c) => ({
       ...c,
-      jobs: c.jobs.filter((j) => (!q || searchable(j, c.name).includes(q))
+      jobs: c.jobs.filter((j) => temTodas(searchable(j, c.name))
         && (!onlySaved || onlySaved.has(j.id))
         && (!onlyRemote || j.remote)),
     }))

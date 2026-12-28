@@ -15,7 +15,7 @@ Lista de vagas agrupadas por empresa, com busca, filtros e vagas salvas no naveg
 
 ## O que ele faz
 
-- Busca por texto, sem diferenciar acento nem maiúscula.
+- Busca por palavras, em qualquer ordem, sem diferenciar acento nem maiúscula.
 - Filtra por empresa, por trabalho remoto e só pelas vagas salvas.
 - Guarda as vagas salvas no próprio navegador.
 - Põe os filtros no endereço, para compartilhar a mesma lista.
