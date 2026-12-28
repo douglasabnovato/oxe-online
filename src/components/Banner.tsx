@@ -64,7 +64,7 @@ export default function Banner({ query, onQuery, companyId, onCompany, companies
           />
           <FormControlLabel
             sx={{ m: 0, minHeight: { md: 56 }, whiteSpace: "nowrap" }}
-            control={<Checkbox checked={onlySaved} onChange={(e) => onOnlySaved(e.target.checked)} />}
+            control={<Checkbox id="only-saved" checked={onlySaved} onChange={(e) => onOnlySaved(e.target.checked)} />}
             label={`Só salvas (${savedCount})`}
           />
         </Paper>
