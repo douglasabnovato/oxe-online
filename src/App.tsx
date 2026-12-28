@@ -42,8 +42,9 @@ function App() {
   };
 
   const limpar = (e: MouseEvent) => {
-    /* No toque, focar a busca abriria o teclado do celular por cima da lista */
-    if ((e.nativeEvent as PointerEvent).pointerType !== "touch") proximoFoco.current = { id: "search", preventScroll: false };
+    /* No toque, focar a busca abriria o teclado do celular por cima da lista: o foco vai para o título da lista */
+    const toque = (e.nativeEvent as PointerEvent).pointerType === "touch";
+    proximoFoco.current = { id: toque ? "titulo-vagas" : "search", preventScroll: toque };
     setQuery(""); setCompanyId(""); setOnlyRemote(false); setOnlySaved(false);
   };
 

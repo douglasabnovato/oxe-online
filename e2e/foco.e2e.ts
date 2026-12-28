@@ -102,11 +102,11 @@ test("remover salvas pelo teclado leva o foco para a vaga seguinte e, na última
 
 test.describe("no toque", () => {
   test.use({ hasTouch: true });
-  test("limpar filtros não abre o teclado do celular (#51)", async ({ page }) => {
+  test("limpar filtros leva o foco ao título da lista, sem abrir o teclado do celular (#51)", async ({ page }) => {
     await page.goto("./?q=cobol");
     await page.getByRole("button", { name: "Limpar filtros" }).tap();
     await expect(page.getByRole("status")).toHaveText("8 vagas encontradas.");
-    await expect(page.getByLabel("Procure por uma vaga de emprego")).not.toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "Vagas agrupadas por empresas" })).toBeFocused();
   });
 });
 /* Fim de foco.e2e.ts */

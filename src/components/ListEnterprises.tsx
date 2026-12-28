@@ -27,7 +27,7 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 6 }}>
-      <Typography variant="h5" component="h1" sx={{ py: 3 }}>Vagas agrupadas por empresas</Typography>
+      <Typography variant="h5" component="h1" id="titulo-vagas" tabIndex={-1} sx={{ py: 3 }}>Vagas agrupadas por empresas</Typography>
       <Typography role="status" sx={{ mb: 2, color: "#374151" }}>
         {total === 0 ? (onlySaved && saved.size === 0 ? "Nenhuma vaga salva ainda." : "Nenhuma vaga encontrada.") : `${total} ${total === 1 ? "vaga encontrada" : "vagas encontradas"}.`}
       </Typography>
