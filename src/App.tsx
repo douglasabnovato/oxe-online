@@ -30,13 +30,15 @@ function App() {
     document.getElementById(id)?.focus({ preventScroll });
   });
 
-  /* Com "Só salvas", a vaga removida sai da lista: o foco vai para a seguinte ou, na última, para a caixa "Só salvas" */
+  /* Com "Só salvas", a vaga removida sai da lista: o foco vai para a seguinte; sem seguinte, para a anterior;
+     sem nenhuma, para a caixa "Só salvas" */
   const alternar = (id: string, e: MouseEvent) => {
     if (onlySaved && saved.has(id)) {
       const vagas = visible.flatMap((c) => c.jobs);
-      const seguinte = vagas[vagas.findIndex((j) => j.id === id) + 1];
+      const posicao = vagas.findIndex((j) => j.id === id);
+      const vizinha = vagas[posicao + 1] ?? vagas[posicao - 1];
       /* e.detail é 0 no teclado; com o mouse, a página não rola sozinha */
-      proximoFoco.current = { id: seguinte ? idSalvar(seguinte.id) : "only-saved", preventScroll: e.detail > 0 };
+      proximoFoco.current = { id: vizinha ? idSalvar(vizinha.id) : "only-saved", preventScroll: e.detail > 0 };
     }
     toggle(id);
   };

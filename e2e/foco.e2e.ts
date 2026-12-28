@@ -100,6 +100,18 @@ test("remover salvas pelo teclado leva o foco para a vaga seguinte e, na última
   await expect(caixa).toBeFocused();
 });
 
+test("remover a salva do fim da lista pelo teclado leva o foco para a anterior (#51)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("oxe-online.saved", JSON.stringify(["n1", "n2", "t1"])));
+  await page.goto("./?salvas=1");
+  const botoes = page.getByRole("button", { name: /^Remover dos salvos:/ });
+  await expect(botoes).toHaveCount(3);
+  const anterior = await botoes.nth(1).getAttribute("aria-label");
+  await botoes.last().focus();
+  await page.keyboard.press("Enter");
+  await expect(botoes).toHaveCount(2);
+  await expect(page.getByRole("button", { name: anterior!, exact: true })).toBeFocused();
+});
+
 test.describe("no toque", () => {
   test.use({ hasTouch: true });
   test("limpar filtros leva o foco ao título da lista, sem abrir o teclado do celular (#51)", async ({ page }) => {
