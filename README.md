@@ -77,4 +77,4 @@ React 18, TypeScript, Material UI 9 e Vite. Testes com Vitest, Playwright e axe.
 
 ---
 
-Feito por [@douglasabnovato](https://github.com/douglasabnovato), a partir de um [layout no Figma](https://www.figma.com/files/team/1171829626239227287/Jamboo?fuid=850142401757702475).
+Feito por [@douglasabnovato](https://github.com/douglasabnovato), a partir de um layout no Figma.
