@@ -49,4 +49,24 @@ for (const largura of [1280, 375]) {
     });
   });
 }
+
+/* "Candidatar-se" quebrava no hífen a 360 px */
+for (const largura of [320, 360, 375]) {
+  test(`a ${largura} px o texto dos botões da vaga cabe em uma linha`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.goto("./");
+    const vaga = page.getByRole("listitem").filter({ hasText: "Senior Android Engineer" });
+    for (const botao of [vaga.getByRole("link"), vaga.getByRole("button")]) {
+      const linhas = await botao.evaluate((el) => {
+        const texto = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE)[0];
+        const faixa = document.createRange();
+        faixa.selectNodeContents(texto);
+        return new Set([...faixa.getClientRects()].map((r) => Math.round(r.top))).size;
+      });
+      expect(linhas).toBe(1);
+    }
+    const [conteudo, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(conteudo).toBe(tela);
+  });
+}
 /* Fim de visual.e2e.ts */

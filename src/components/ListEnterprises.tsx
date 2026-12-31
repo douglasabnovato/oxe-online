@@ -14,8 +14,8 @@ import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { IconGroupSVG } from "./static/icons/IconGroupSVG";
 import type { Company } from "../data/jobs";
 
-/* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada */
-const botao = { minHeight: 44, flex: { xs: "1 1 120px", sm: "0 0 auto" } };
+/* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada, ou a linha inteira quando o texto não cabe */
+const botao = { minHeight: 44, whiteSpace: "nowrap", flex: { xs: "1 1 120px", sm: "0 0 auto" } };
 
 type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string, e: MouseEvent) => void; onlySaved: boolean; onClear: (e: MouseEvent) => void };
 
