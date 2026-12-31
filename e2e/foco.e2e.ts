@@ -112,6 +112,45 @@ test("remover a salva do fim da lista pelo teclado leva o foco para a anterior (
   await expect(page.getByRole("button", { name: anterior!, exact: true })).toBeFocused();
 });
 
+test("link de só salvas sem vaga salva explica o motivo, e ver todas mantém os outros filtros (#52)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("./?salvas=1&empresa=twitch&remoto=1&q=commerce");
+  await expect(page.getByRole("status")).toHaveText("Nenhuma vaga salva ainda.");
+  await expect(page.getByText("As vagas salvas ficam só no navegador de cada pessoa.")).toBeVisible();
+  const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
+  expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.getByRole("button", { name: "Ver todas as vagas" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("1 vaga encontrada.");
+  await expect(page.getByRole("heading", { level: 1, name: "Vagas agrupadas por empresas" })).toBeFocused();
+  await expect(page.getByLabel("Procure por uma vaga de emprego")).toHaveValue("commerce");
+  await expect(page.getByLabel("Aceita remoto")).toBeChecked();
+  await expect(page.getByLabel(/^Só salvas/)).not.toBeChecked();
+  await expect(page).toHaveURL(/\?q=commerce&empresa=twitch&remoto=1$/);
+});
+
+test("link de só salvas com vaga salva mostra a lista de quem abre, sem a explicação (#52)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("oxe-online.saved", JSON.stringify(["n1", "t1"])));
+  await page.goto("./?salvas=1&empresa=twitch");
+  await expect(page.getByRole("status")).toHaveText("1 vaga encontrada.");
+  await expect(page.getByText(/ficam só no navegador de cada pessoa/)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Ver todas as vagas" })).toHaveCount(0);
+});
+
+test("depois de salvar a primeira vaga, a explicação do link não volta (#52)", async ({ page }) => {
+  await page.goto("./?salvas=1");
+  await page.getByRole("button", { name: "Ver todas as vagas" }).click();
+  await page.getByRole("button", { name: /^Salvar/ }).first().click();
+  await page.getByLabel(/^Só salvas/).check();
+  await expect(page.getByRole("status")).toHaveText("1 vaga encontrada.");
+  await page.getByRole("button", { name: /^Remover dos salvos/ }).click();
+  await expect(page.getByRole("status")).toHaveText("Nenhuma vaga salva ainda.");
+  await expect(page.getByText(/ficam só no navegador de cada pessoa/)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Limpar filtros" })).toBeVisible();
+});
+
 test.describe("no toque", () => {
   test.use({ hasTouch: true });
   test("limpar filtros leva o foco ao título da lista, sem abrir o teclado do celular (#51)", async ({ page }) => {

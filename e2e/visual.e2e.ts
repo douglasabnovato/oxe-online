@@ -3,6 +3,15 @@ import { test, expect, type Locator } from "@playwright/test";
 
 const caixa = async (l: Locator) => (await l.boundingBox())!;
 
+test("a 320 px o selo com as vagas da empresa aparece inteiro, sem rolagem lateral (#53)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("./");
+  const selo = page.getByText("2 VAGAS · 2 ACEITAM REMOTO");
+  await expect(selo).toBeVisible();
+  expect(await selo.evaluate((el) => el.scrollWidth <= el.clientWidth), "texto do selo cortado").toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 for (const largura of [1280, 375]) {
   test.describe(`${largura} px`, () => {
     test.use({ viewport: { width: largura, height: 800 } });
