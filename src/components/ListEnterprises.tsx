@@ -14,8 +14,8 @@ import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { IconGroupSVG } from "./static/icons/IconGroupSVG";
 import type { Company } from "../data/jobs";
 
-/* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada */
-const botao = { minHeight: 44, flex: { xs: "1 1 120px", sm: "0 0 auto" } };
+/* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada, ou a linha inteira quando o texto não cabe */
+const botao = { minHeight: 44, whiteSpace: "nowrap", flex: { xs: "1 1 120px", sm: "0 0 auto" } };
 
 type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string, e: MouseEvent) => void; onlySaved: boolean; onClear: (e: MouseEvent) => void };
 
@@ -60,6 +60,7 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
                     <Typography sx={{ color: "#374151" }}>{j.city}{j.remote && " · Aceita remoto"}</Typography>
                     {j.salary && <Typography sx={{ color: "#374151" }}>{j.salary}{j.equity && ` · participação de ${j.equity}`}</Typography>}
                     <Typography variant="body2" sx={{ color: "#4b5563" }}>Publicada {j.posted}</Typography>
+                    <Typography variant="body2" sx={{ color: "#4b5563" }}>A candidatura abre o site da {c.name}, em outra aba.</Typography>
                   </Box>
                   <Button id={idSalvar(j.id)} variant="outlined" color="secondary" aria-pressed={isSaved} onClick={(e) => toggle(j.id, e)}
                     startIcon={isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}
