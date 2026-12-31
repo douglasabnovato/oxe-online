@@ -1,4 +1,5 @@
 /* Vagas agrupadas por empresa, geradas a partir dos dados (antes: 3 blocos copiados à mão) */
+import type { MouseEvent } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
@@ -16,14 +17,17 @@ import type { Company } from "../data/jobs";
 /* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada */
 const botao = { minHeight: 44, flex: { xs: "1 1 120px", sm: "0 0 auto" } };
 
-type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string) => void; onlySaved: boolean; onClear: () => void };
+type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string, e: MouseEvent) => void; onlySaved: boolean; onClear: (e: MouseEvent) => void };
+
+/* id do botão "Salvar" de cada vaga, para o App levar o foco até ele */
+export const idSalvar = (jobId: string) => `salvar-${jobId}`;
 
 export default function ListEnterprises({ companies, saved, onToggle: toggle, onlySaved, onClear }: Props) {
   const total = companies.reduce((n, c) => n + c.jobs.length, 0);
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 6 }}>
-      <Typography variant="h5" component="h1" sx={{ py: 3 }}>Vagas agrupadas por empresas</Typography>
+      <Typography variant="h5" component="h1" id="titulo-vagas" tabIndex={-1} sx={{ py: 3 }}>Vagas agrupadas por empresas</Typography>
       <Typography role="status" sx={{ mb: 2, color: "#374151" }}>
         {total === 0 ? (onlySaved && saved.size === 0 ? "Nenhuma vaga salva ainda." : "Nenhuma vaga encontrada.") : `${total} ${total === 1 ? "vaga encontrada" : "vagas encontradas"}.`}
       </Typography>
@@ -57,7 +61,7 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
                     {j.salary && <Typography sx={{ color: "#374151" }}>{j.salary}{j.equity && ` · participação de ${j.equity}`}</Typography>}
                     <Typography variant="body2" sx={{ color: "#4b5563" }}>Publicada {j.posted}</Typography>
                   </Box>
-                  <Button variant="outlined" color="secondary" aria-pressed={isSaved} onClick={() => toggle(j.id)}
+                  <Button id={idSalvar(j.id)} variant="outlined" color="secondary" aria-pressed={isSaved} onClick={(e) => toggle(j.id, e)}
                     startIcon={isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                     aria-label={`${isSaved ? "Remover dos salvos" : "Salvar"}: ${j.title}`} sx={botao}>
                     {isSaved ? "Salva" : "Salvar"}

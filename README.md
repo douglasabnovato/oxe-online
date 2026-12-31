@@ -15,7 +15,7 @@ Lista de vagas agrupadas por empresa, com busca, filtros e vagas salvas no naveg
 
 ## O que ele faz
 
-- Busca por texto, sem diferenciar acento nem maiúscula.
+- Busca por palavras, em qualquer ordem, sem diferenciar acento nem maiúscula.
 - Filtra por empresa, por trabalho remoto e só pelas vagas salvas.
 - Guarda as vagas salvas no próprio navegador.
 - Põe os filtros no endereço, para compartilhar a mesma lista.
@@ -61,7 +61,9 @@ React 18, TypeScript, Material UI 9 e Vite. Testes com Vitest, Playwright e axe.
 ## Próximos passos
 
 - [#43](https://github.com/douglasabnovato/oxe-online/issues/43) Migrar para o React 19 e o TypeScript 7.
-- [#37](https://github.com/douglasabnovato/oxe-online/issues/37) Decidir os PRs de versão maior do Dependabot.
+- [#50](https://github.com/douglasabnovato/oxe-online/issues/50) Mostrar a data real de publicação da vaga.
+- [#52](https://github.com/douglasabnovato/oxe-online/issues/52) Explicar o link de "só salvas" quando outra pessoa abre.
+- [#53](https://github.com/douglasabnovato/oxe-online/issues/53) Trocar o selo "Contratando agora", igual em todas as empresas.
 
 ## Documentação
 

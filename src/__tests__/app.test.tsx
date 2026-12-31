@@ -16,6 +16,18 @@ describe("filtro", () => {
     expect(filterCompanies(companies, "cobol", "")).toHaveLength(0);
   });
 
+  it("acha a vaga com as palavras em qualquer ordem e com espaços a mais (#49)", () => {
+    const ids = (q: string) => filterCompanies(companies, q, "").flatMap((c) => c.jobs.map((j) => j.id));
+    for (const q of ["engineer android", "android senior", "backend engineer", "engineer seattle", "twitch architect"]) {
+      expect(ids(q), q).not.toHaveLength(0);
+    }
+    expect(ids("engineer android")).toEqual(ids("android"));
+    expect(ids("  senior   ANDROID ")).toEqual(ids("android senior"));
+    /* A vaga precisa ter todas as palavras, e só espaços não filtram nada */
+    expect(ids("android cobol")).toEqual([]);
+    expect(ids("   ")).toHaveLength(8);
+  });
+
   it("só salvas mantém apenas as vagas salvas", () => {
     const r = filterCompanies(companies, "", "", new Set(["n2", "t1"]));
     expect(r.map((c) => c.id)).toEqual(["niantic", "twitch"]);

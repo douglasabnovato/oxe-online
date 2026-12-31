@@ -1,9 +1,9 @@
 /* Página única: barra do topo, busca (texto, empresa, aceita remoto e só salvas) e lista de vagas agrupadas por empresa; filtros espelhados na URL */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import AppBar from "./components/AppBar";
 import AvisoEstudo from "./components/AvisoEstudo";
 import Banner from "./components/Banner";
-import ListEnterprises from "./components/ListEnterprises";
+import ListEnterprises, { idSalvar } from "./components/ListEnterprises";
 import { companies } from "./data/jobs";
 import { filterCompanies } from "./lib/filter";
 import { useSavedJobs } from "./lib/saved";
@@ -21,6 +21,35 @@ function App() {
   const [saved, toggle] = useSavedJobs();
   const visible = filterCompanies(companies, query, companyId, onlySaved ? saved : undefined, onlyRemote);
 
+  /* Quando o botão usado some da tela, o foco vai para outro elemento em vez de voltar ao topo da página (#51) */
+  const proximoFoco = useRef<{ id: string; preventScroll: boolean } | null>(null);
+  useEffect(() => {
+    if (!proximoFoco.current) return;
+    const { id, preventScroll } = proximoFoco.current;
+    proximoFoco.current = null;
+    document.getElementById(id)?.focus({ preventScroll });
+  });
+
+  /* Com "Só salvas", a vaga removida sai da lista: o foco vai para a seguinte; sem seguinte, para a anterior;
+     sem nenhuma, para a caixa "Só salvas" */
+  const alternar = (id: string, e: MouseEvent) => {
+    if (onlySaved && saved.has(id)) {
+      const vagas = visible.flatMap((c) => c.jobs);
+      const posicao = vagas.findIndex((j) => j.id === id);
+      const vizinha = vagas[posicao + 1] ?? vagas[posicao - 1];
+      /* e.detail é 0 no teclado; com o mouse, a página não rola sozinha */
+      proximoFoco.current = { id: vizinha ? idSalvar(vizinha.id) : "only-saved", preventScroll: e.detail > 0 };
+    }
+    toggle(id);
+  };
+
+  const limpar = (e: MouseEvent) => {
+    /* No toque, focar a busca abriria o teclado do celular por cima da lista: o foco vai para o título da lista */
+    const toque = (e.nativeEvent as PointerEvent).pointerType === "touch";
+    proximoFoco.current = { id: toque ? "titulo-vagas" : "search", preventScroll: toque };
+    setQuery(""); setCompanyId(""); setOnlyRemote(false); setOnlySaved(false);
+  };
+
   /* Atualiza a URL sem criar entrada no histórico a cada tecla */
   useEffect(() => {
     const qs = writeFilters({ query, companyId, onlyRemote, onlySaved });
@@ -35,8 +64,7 @@ function App() {
         <Banner query={query} onQuery={setQuery} companyId={companyId} onCompany={setCompanyId} companies={companies}
           onlyRemote={onlyRemote} onOnlyRemote={setOnlyRemote}
           onlySaved={onlySaved} onOnlySaved={setOnlySaved} savedCount={saved.size} />
-        <ListEnterprises companies={visible} saved={saved} onToggle={toggle} onlySaved={onlySaved}
-          onClear={() => { setQuery(""); setCompanyId(""); setOnlyRemote(false); setOnlySaved(false); }} />
+        <ListEnterprises companies={visible} saved={saved} onToggle={alternar} onlySaved={onlySaved} onClear={limpar} />
       </main>
     </>
   );
