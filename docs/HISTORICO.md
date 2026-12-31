@@ -31,7 +31,7 @@ Projeto de estudo (N1). Critérios: 10 de 10 aplicáveis atendidos com esta vers
 
 ### Layout 
 
-Projeto de site conforme o [figma](https://www.figma.com/files/team/1171829626239227287/Jamboo?fuid=850142401757702475).
+Projeto de site conforme o figma.
 
 ### Settings 
 
