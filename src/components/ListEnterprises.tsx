@@ -12,26 +12,43 @@ import DoneIcon from "@mui/icons-material/Done";
 import BookmarkIcon from "@mui/icons-material/Bookmark";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { IconGroupSVG } from "./static/icons/IconGroupSVG";
-import type { Company } from "../data/jobs";
+import type { Company, Job } from "../data/jobs";
 
 /* Os dois botões da vaga: 44 px de altura e, no celular, meia linha cada, ou a linha inteira quando o texto não cabe */
 const botao = { minHeight: 44, whiteSpace: "nowrap", flex: { xs: "1 1 120px", sm: "0 0 auto" } };
 
-type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string, e: MouseEvent) => void; onlySaved: boolean; onClear: (e: MouseEvent) => void };
+type Props = { companies: Company[]; saved: Set<string>; onToggle: (id: string, e: MouseEvent) => void; onlySaved: boolean; linkSemSalvas: boolean; onClear: (e: MouseEvent) => void; onShowAll: () => void };
 
 /* id do botão "Salvar" de cada vaga, para o App levar o foco até ele */
 export const idSalvar = (jobId: string) => `salvar-${jobId}`;
 
-export default function ListEnterprises({ companies, saved, onToggle: toggle, onlySaved, onClear }: Props) {
+/* Selo da empresa: quantas vagas estão na lista, já com os filtros, e quantas aceitam remoto (#53) */
+export function textoDoSelo(jobs: Job[]): string {
+  const remotas = jobs.filter((j) => j.remote).length;
+  const vagas = `${jobs.length} ${jobs.length === 1 ? "vaga" : "vagas"}`;
+  return remotas === 0 ? vagas : `${vagas} · ${remotas} ${remotas === 1 ? "aceita" : "aceitam"} remoto`;
+}
+
+export default function ListEnterprises({ companies, saved, onToggle: toggle, onlySaved, linkSemSalvas, onClear, onShowAll }: Props) {
   const total = companies.reduce((n, c) => n + c.jobs.length, 0);
+  const semSalvas = onlySaved && saved.size === 0;
+  /* A lista salva não viaja no endereço: quem recebeu o link precisa saber por que está vazia (#52) */
+  const explicar = semSalvas && linkSemSalvas;
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 6 }}>
       <Typography variant="h5" component="h1" id="titulo-vagas" tabIndex={-1} sx={{ py: 3 }}>Vagas agrupadas por empresas</Typography>
       <Typography role="status" sx={{ mb: 2, color: "#374151" }}>
-        {total === 0 ? (onlySaved && saved.size === 0 ? "Nenhuma vaga salva ainda." : "Nenhuma vaga encontrada.") : `${total} ${total === 1 ? "vaga encontrada" : "vagas encontradas"}.`}
+        {total === 0 ? (semSalvas ? "Nenhuma vaga salva ainda." : "Nenhuma vaga encontrada.") : `${total} ${total === 1 ? "vaga encontrada" : "vagas encontradas"}.`}
       </Typography>
-      {total === 0 && <Button variant="outlined" onClick={onClear}>Limpar filtros</Button>}
+      {explicar && (
+        <Typography sx={{ mb: 2, color: "#374151" }}>
+          As vagas salvas ficam só no navegador de cada pessoa. Se você recebeu este link, ele não traz as vagas de quem enviou.
+        </Typography>
+      )}
+      {total === 0 && (explicar
+        ? <Button variant="outlined" onClick={onShowAll}>Ver todas as vagas</Button>
+        : <Button variant="outlined" onClick={onClear}>Limpar filtros</Button>)}
 
       {companies.map((c) => (
         <Paper component="section" aria-labelledby={`company-${c.id}`} key={c.id} sx={{ p: { xs: 2, md: 3 }, mb: 3 }}>
@@ -45,7 +62,7 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
           </Stack>
           <Stack direction="row" spacing={1} sx={{ my: 2, flexWrap: "wrap", rowGap: 1 }}>
             <Chip avatar={<Avatar sx={{ backgroundColor: "#15803d" }}><DoneIcon sx={{ color: "white", fontSize: "small" }} /></Avatar>}
-              label="CONTRATANDO AGORA" variant="outlined" sx={{ color: "#005A37", backgroundColor: "#E1FAF3" }} />
+              label={textoDoSelo(c.jobs).toUpperCase()} variant="outlined" sx={{ color: "#005A37", backgroundColor: "#E1FAF3" }} />
             <Chip avatar={<Avatar alt="" variant="rounded" src={c.investor.logo} />}
               label={`MESMO INVESTIDOR QUE ${c.investor.name.toUpperCase()}`} variant="outlined" sx={{ color: "#005A37", backgroundColor: "#E1FAF3" }} />
           </Stack>

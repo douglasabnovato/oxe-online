@@ -19,6 +19,9 @@ function App() {
   const [onlyRemote, setOnlyRemote] = useState(initial.onlyRemote);
   const [onlySaved, setOnlySaved] = useState(initial.onlySaved);
   const [saved, toggle] = useSavedJobs();
+  /* Link de "Só salvas" aberto num navegador sem vaga salva: em geral, veio de outra pessoa (#52).
+     Depois da primeira vaga salva aqui, a lista já é desta pessoa e a explicação não volta */
+  const [linkSemSalvas, setLinkSemSalvas] = useState(() => initial.onlySaved && saved.size === 0);
   const visible = filterCompanies(companies, query, companyId, onlySaved ? saved : undefined, onlyRemote);
 
   /* Quando o botão usado some da tela, o foco vai para outro elemento em vez de voltar ao topo da página (#51) */
@@ -40,6 +43,7 @@ function App() {
       /* e.detail é 0 no teclado; com o mouse, a página não rola sozinha */
       proximoFoco.current = { id: vizinha ? idSalvar(vizinha.id) : "only-saved", preventScroll: e.detail > 0 };
     }
+    setLinkSemSalvas(false);
     toggle(id);
   };
 
@@ -48,6 +52,12 @@ function App() {
     const toque = (e.nativeEvent as PointerEvent).pointerType === "touch";
     proximoFoco.current = { id: toque ? "titulo-vagas" : "search", preventScroll: toque };
     setQuery(""); setCompanyId(""); setOnlyRemote(false); setOnlySaved(false);
+  };
+
+  /* Sai de "Só salvas" e mantém a busca, a empresa e o remoto que vieram no link (#52) */
+  const verTodas = () => {
+    proximoFoco.current = { id: "titulo-vagas", preventScroll: false };
+    setOnlySaved(false);
   };
 
   /* Atualiza a URL sem criar entrada no histórico a cada tecla */
@@ -64,7 +74,7 @@ function App() {
         <Banner query={query} onQuery={setQuery} companyId={companyId} onCompany={setCompanyId} companies={companies}
           onlyRemote={onlyRemote} onOnlyRemote={setOnlyRemote}
           onlySaved={onlySaved} onOnlySaved={setOnlySaved} savedCount={saved.size} />
-        <ListEnterprises companies={visible} saved={saved} onToggle={alternar} onlySaved={onlySaved} onClear={limpar} />
+        <ListEnterprises companies={visible} saved={saved} onToggle={alternar} onlySaved={onlySaved} linkSemSalvas={linkSemSalvas} onClear={limpar} onShowAll={verTodas} />
       </main>
     </>
   );

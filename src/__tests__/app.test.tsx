@@ -80,6 +80,16 @@ describe("página", () => {
     expect(screen.getByRole("status").textContent).toBe("8 vagas encontradas.");
   });
 
+  it("o selo conta as vagas da empresa e as que aceitam remoto, com os filtros ativos (#53)", async () => {
+    render(<App />);
+    const selo = (empresa: string) => within(screen.getByRole("region", { name: empresa })).getByText(/^\d+ VAGAS?( · .*)?$/).textContent;
+    expect(selo("Niantic")).toBe("3 VAGAS");
+    expect(selo("Twitch")).toBe("2 VAGAS · 2 ACEITAM REMOTO");
+    await userEvent.type(screen.getByLabelText("Procure por uma vaga de emprego"), "commerce");
+    expect(selo("Twitch")).toBe("1 VAGA · 1 ACEITA REMOTO");
+    expect(screen.queryByText("CONTRATANDO AGORA")).toBeNull();
+  });
+
   it("salvar alterna o estado e persiste", async () => {
     render(<App />);
     const niantic = screen.getByRole("region", { name: "Niantic" });
