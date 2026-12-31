@@ -60,6 +60,7 @@ export default function ListEnterprises({ companies, saved, onToggle: toggle, on
                     <Typography sx={{ color: "#374151" }}>{j.city}{j.remote && " · Aceita remoto"}</Typography>
                     {j.salary && <Typography sx={{ color: "#374151" }}>{j.salary}{j.equity && ` · participação de ${j.equity}`}</Typography>}
                     <Typography variant="body2" sx={{ color: "#4b5563" }}>Publicada {j.posted}</Typography>
+                    <Typography variant="body2" sx={{ color: "#4b5563" }}>A candidatura abre o site da {c.name}, em outra aba.</Typography>
                   </Box>
                   <Button id={idSalvar(j.id)} variant="outlined" color="secondary" aria-pressed={isSaved} onClick={(e) => toggle(j.id, e)}
                     startIcon={isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}

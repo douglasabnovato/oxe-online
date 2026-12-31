@@ -122,6 +122,7 @@ describe("página", () => {
     const link = screen.getAllByRole("link", { name: /Candidatar-se a .* Twitch/ })[0];
     expect(link.getAttribute("href")).toBe("https://www.twitch.tv/jobs");
     expect(link.getAttribute("target")).toBe("_blank");
+    expect(screen.getAllByText("A candidatura abre o site da Twitch, em outra aba.").length).toBeGreaterThan(0);
   });
 });
 describe("aviso de projeto de estudo (#19)", () => {
